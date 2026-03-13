@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MacBook Neo — El futuro portátil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Syne:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #08080c;
+  --surface: #0f0f14;
+  --border: rgba(255,255,255,0.07);
+  --text: #e8e4de;
+  --muted: #7a7880;
+  --gold: #c9a96e;
+  --gold-light: rgba(201,169,110,0.10);
+  --white: #ffffff;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── CURSOR ─── */
+.cur {
+  position: fixed;
+  width: 16px; height: 16px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: screen;
+  will-change: left, top;
+  transition: left 0.07s linear, top 0.07s linear, width 0.2s, height 0.2s;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.4rem 5rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(8,8,12,0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 0.7rem; letter-spacing: 0.32em; text-transform: uppercase; font-weight: 600;
+}
+.nav-dot { width: 5px; height: 5px; background: var(--gold); border-radius: 50%; }
+.nav-links { display: flex; gap: 2.2rem; list-style: none; }
+.nav-links a {
+  font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-btn {
+  font-family: 'Syne', sans-serif; font-size: 0.62rem;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 0.55rem 1.4rem; border: 1px solid var(--gold);
+  color: var(--gold); background: transparent; cursor: pointer;
+  transition: background 0.22s, color 0.22s;
+}
+.nav-btn:hover { background: var(--gold); color: var(--bg); }
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  padding: 7rem 5rem 0;
+  position: relative; overflow: hidden;
+}
+
+/* Background orbs — pure CSS animations */
+.orb {
+  position: absolute; border-radius: 50%;
+  pointer-events: none; will-change: transform;
+}
+.orb-1 {
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(201,169,110,0.08), transparent 65%);
+  top: -180px; left: 50%; margin-left: -350px;
+  animation: ob1 14s ease-in-out infinite;
+  filter: blur(60px);
+}
+.orb-2 {
+  width: 450px; height: 450px;
+  background: radial-gradient(circle, rgba(80,110,200,0.07), transparent 65%);
+  bottom: 5%; right: -80px;
+  animation: ob2 18s ease-in-out infinite;
+  filter: blur(50px);
+}
+.orb-3 {
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(201,169,110,0.05), transparent 65%);
+  top: 40%; left: -80px;
+  animation: ob3 11s ease-in-out infinite 2s;
+  filter: blur(40px);
+}
+@keyframes ob1 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-35px)} }
+@keyframes ob2 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-25px)} }
+@keyframes ob3 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(20px)} }
+
+/* hero content */
+.hero-body {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center; gap: 1.4rem;
+}
+
+.badge {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  border: 1px solid rgba(201,169,110,0.3); border-radius: 999px;
+  padding: 0.38rem 1rem;
+  font-size: 0.58rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold);
+  animation: fu 0.8s 0.1s both;
+}
+.badge-pulse { width: 5px; height: 5px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.25} }
+
+.hero-h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.2rem, 9.5vw, 9rem);
+  font-weight: 300; line-height: 0.93; letter-spacing: -0.025em;
+  animation: fu 0.85s 0.22s both;
+}
+.hero-h1 em { font-style: italic; color: var(--gold); }
+
+.hero-p {
+  font-size: clamp(0.9rem, 1.4vw, 1.1rem); font-weight: 300;
+  color: var(--muted); max-width: 460px; line-height: 1.85;
+  animation: fu 0.85s 0.38s both;
+}
+
+.hero-btns {
+  display: flex; gap: 0.9rem; flex-wrap: wrap; justify-content: center;
+  animation: fu 0.85s 0.52s both;
+}
+.btn-fill {
+  font-family: 'Syne', sans-serif; font-size: 0.66rem;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 0.88rem 2.1rem; background: var(--gold);
+  color: var(--bg); border: none; cursor: pointer; font-weight: 600;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.btn-fill:hover { opacity: 0.86; transform: translateY(-2px); }
+.btn-line {
+  font-family: 'Syne', sans-serif; font-size: 0.66rem;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 0.88rem 2.1rem; background: transparent;
+  color: var(--text); border: 1px solid var(--border); cursor: pointer;
+  transition: border-color 0.22s, color 0.22s;
+}
+.btn-line:hover { border-color: var(--gold); color: var(--gold); }
+
+@keyframes fu { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:none} }
+
+/* ─── LAPTOP SVG STAGE ─── */
+.laptop-stage {
+  position: relative; z-index: 2; margin-top: 3.5rem;
+  animation: rise 1.2s 0.65s cubic-bezier(.16,1,.3,1) both;
+}
+.laptop-stage svg { display: block; width: 100%; max-width: 800px; margin: 0 auto; }
+.laptop-glow {
+  position: absolute; bottom: -30px; left: 50%; transform: translateX(-50%);
+  width: 480px; height: 60px;
+  background: radial-gradient(ellipse, rgba(201,169,110,0.22), transparent 70%);
+  filter: blur(18px); pointer-events: none;
+}
+@keyframes rise { from{opacity:0;transform:translateY(65px) scale(0.96)} to{opacity:1;transform:none} }
+
+/* ─── TICKER ─── */
+.ticker {
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.8rem 0; overflow: hidden; margin-top: 3.5rem;
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.ticker-track { display: flex; animation: scroll 28s linear infinite; white-space: nowrap; }
+@keyframes scroll { to{transform:translateX(-50%)} }
+.tick {
+  display: inline-flex; align-items: center; gap: 1rem;
+  padding: 0 1.8rem; font-size: 0.58rem; letter-spacing: 0.26em;
+  text-transform: uppercase; color: var(--muted);
+}
+.tick strong { color: var(--gold); font-weight: 600; }
+.sep { color: rgba(201,169,110,0.25); }
+
+/* ─── LAYOUT UTILS ─── */
+.section { padding: 7rem 5rem; }
+.tag { font-size: 0.58rem; letter-spacing: 0.36em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 1.1rem; }
+.h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4.5vw, 3.8rem); font-weight: 300; line-height: 1.13; letter-spacing: -0.01em; }
+.h2 em { font-style: italic; color: var(--gold); }
+
+/* ─── SCROLL REVEAL ─── */
+.rv { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.rv.in { opacity: 1; transform: none; }
+.rv.d1 { transition-delay: 0.06s; }
+.rv.d2 { transition-delay: 0.13s; }
+.rv.d3 { transition-delay: 0.20s; }
+.rv.d4 { transition-delay: 0.27s; }
+
+/* ─── CHIP ─── */
+#chip { background: var(--surface); position: relative; overflow: hidden; }
+#chip::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 55% 70% at 50% 0%, rgba(201,169,110,0.06), transparent 65%);
+}
+.chip-wrap { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.chip-desc { position: relative; z-index: 1; }
+.chip-desc p { margin-top: 1.4rem; color: var(--muted); line-height: 1.9; font-weight: 300; font-size: 0.95rem; }
+
+.chip-panel { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 2px; }
+.chip-header {
+  background: var(--gold-light); border: 1px solid rgba(201,169,110,0.18);
+  padding: 1rem 1.4rem; display: flex; justify-content: space-between; align-items: center;
+}
+.chip-header span:first-child { font-size: 0.55rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); }
+.chip-header span:last-child { font-size: 0.72rem; letter-spacing: 0.12em; color: var(--gold); font-weight: 600; }
+.chip-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+.chip-cell {
+  background: var(--bg); border: 1px solid var(--border);
+  padding: 1.4rem 0.8rem; text-align: center;
+  transition: background 0.25s, border-color 0.25s;
+}
+.chip-cell:hover { background: var(--gold-light); border-color: rgba(201,169,110,0.25); }
+.cv { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 300; color: var(--white); line-height: 1; display: block; }
+.cu { font-size: 0.7rem; color: var(--gold); }
+.cl { font-size: 0.5rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-top: 0.35rem; display: block; }
+
+/* ─── FEATURES ─── */
+#features .wrap { max-width: 1100px; margin: 0 auto; }
+.feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 4rem; }
+.fc {
+  background: var(--bg); padding: 2.8rem 2.2rem; position: relative; overflow: hidden;
+  transition: background 0.25s;
+}
+.fc::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: var(--gold); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.35s cubic-bezier(.16,1,.3,1);
+}
+.fc:hover { background: var(--surface); }
+.fc:hover::after { transform: scaleX(1); }
+.fc-num { position: absolute; top: 1.8rem; right: 2rem; font-size: 0.5rem; letter-spacing: 0.28em; color: rgba(201,169,110,0.22); text-transform: uppercase; }
+.fc-icon { font-size: 1.6rem; margin-bottom: 1.5rem; display: block; opacity: 0.55; }
+.fc-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 400; margin-bottom: 0.7rem; line-height: 1.3; }
+.fc-title em { font-style: italic; color: var(--gold); }
+.fc-p { font-size: 0.84rem; color: var(--muted); line-height: 1.82; font-weight: 300; }
+
+/* ─── DISPLAY ─── */
+#display { background: var(--surface); }
+#display .wrap { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 5rem; align-items: center; }
+.dscreen {
+  border-radius: 10px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.07);
+  background: #050508; aspect-ratio: 16/10; position: relative;
+}
+.dscreen-inner {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 30%, rgba(201,169,110,0.16), transparent 65%),
+              radial-gradient(ellipse 70% 55% at 15% 80%, rgba(60,90,200,0.08), transparent 60%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.45rem;
+}
+.dscreen-inner h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 300; }
+.dscreen-inner p { font-size: 0.56rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
+.dnotch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 72px; height: 17px; background: #050508; border-radius: 0 0 9px 9px; }
+
+.dinfo .h2 { margin-bottom: 1.2rem; }
+.dinfo > p { color: var(--muted); line-height: 1.9; font-weight: 300; font-size: 0.95rem; margin-bottom: 2rem; }
+.spec-table { width: 100%; border-collapse: collapse; }
+.spec-table tr { border-bottom: 1px solid var(--border); }
+.spec-table tr:last-child { border-bottom: none; }
+.spec-table td { padding: 0.8rem 0; font-size: 0.68rem; letter-spacing: 0.08em; }
+.spec-table td:first-child { color: var(--muted); text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.6rem; width: 48%; }
+
+/* ─── BATTERY ─── */
+#battery { text-align: center; position: relative; overflow: hidden; }
+#battery::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 50% 60% at 50% 50%, rgba(201,169,110,0.05), transparent 65%);
+}
+.bat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(5rem, 18vw, 14rem); font-weight: 300; line-height: 1;
+  color: transparent; -webkit-text-stroke: 1px rgba(201,169,110,0.35);
+  position: relative; z-index: 1;
+}
+.bat-unit { font-size: 0.38em; vertical-align: super; }
+.bat-sub { font-size: clamp(1.1rem, 2.5vw, 2rem); font-weight: 300; color: var(--muted); position: relative; z-index: 1; margin-top: 0.4rem; }
+.bat-note { font-size: 0.62rem; letter-spacing: 0.16em; color: rgba(122,120,128,0.6); position: relative; z-index: 1; margin-top: 1.2rem; }
+
+/* ─── COLORS ─── */
+#colors { background: var(--surface); }
+#colors .wrap { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr; gap: 5rem; align-items: center; }
+#colors .text p { margin-top: 1.4rem; color: var(--muted); font-weight: 300; line-height: 1.9; font-size: 0.95rem; }
+.colors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
+.color-card { display: flex; flex-direction: column; gap: 0.7rem; cursor: pointer; }
+.swatch { height: 96px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.07); transition: transform 0.3s cubic-bezier(.16,1,.3,1), box-shadow 0.3s; }
+.color-card:hover .swatch { transform: translateY(-7px); box-shadow: 0 18px 38px rgba(0,0,0,0.45); }
+.color-name { font-size: 0.55rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); text-align: center; }
+
+/* ─── PRICING ─── */
+#pricing .wrap { max-width: 1100px; margin: 0 auto; }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 4rem; }
+.pc {
+  background: var(--bg); padding: 2.8rem 2.2rem;
+  display: flex; flex-direction: column; gap: 1.4rem;
+  position: relative; transition: background 0.25s;
+}
+.pc.hot { background: rgba(201,169,110,0.06); }
+.pc.hot::before { content: 'MÁS POPULAR'; position: absolute; top: 1.6rem; right: 2rem; font-size: 0.46rem; letter-spacing: 0.32em; color: var(--gold); text-transform: uppercase; }
+.pc-name { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 300; line-height: 1.3; }
+.pc-price { display: flex; align-items: baseline; gap: 0.3rem; }
+.pc-price .since { font-size: 0.7rem; color: var(--muted); }
+.pc-price .amt { font-family: 'Playfair Display', serif; font-size: 2.6rem; font-weight: 300; color: var(--white); line-height: 1; }
+.pc-div { height: 1px; background: var(--border); }
+.pc-specs { display: flex; flex-direction: column; gap: 0.75rem; }
+.ps { display: flex; justify-content: space-between; font-size: 0.68rem; }
+.ps span:first-child { color: var(--muted); }
+.ps span:last-child { color: var(--text); }
+.pc-btn {
+  margin-top: auto; font-family: 'Syne', sans-serif;
+  font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+  padding: 0.82rem; border: 1px solid var(--gold); color: var(--gold);
+  background: transparent; cursor: pointer; width: 100%;
+  transition: background 0.22s, color 0.22s;
+}
+.pc.hot .pc-btn { background: var(--gold); color: var(--bg); }
+.pc-btn:hover { background: var(--gold); color: var(--bg); }
+.pricing-note { text-align: center; font-size: 0.6rem; letter-spacing: 0.14em; color: rgba(122,120,128,0.5); margin-top: 1.8rem; }
+
+/* ─── FOOTER ─── */
+footer {
+  padding: 2.5rem 5rem; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+}
+footer p, footer a {
+  font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: rgba(122,120,128,0.45); text-decoration: none; transition: color 0.2s;
+}
+footer a:hover { color: var(--gold); }
+.flinks { display: flex; gap: 2rem; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 880px) {
+  nav { padding: 1.2rem 1.8rem; }
+  .nav-links { display: none; }
+  .section { padding: 5rem 1.8rem; }
+  #hero { padding: 6rem 1.8rem 0; }
+  .chip-wrap, #display .wrap, #colors .wrap { grid-template-columns: 1fr; gap: 3rem; }
+  .feat-grid, .pricing-grid { grid-template-columns: 1fr; }
+  .chip-grid { grid-template-columns: repeat(2, 1fr); }
+  .colors-grid { grid-template-columns: repeat(2, 1fr); }
+  footer { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-dot"></div>
+    MacBook Neo
+  </div>
+  <ul class="nav-links">
+    <li><a href="#chip">Chip</a></li>
+    <li><a href="#features">Hardware</a></li>
+    <li><a href="#display">Pantalla</a></li>
+    <li><a href="#colors">Colores</a></li>
+    <li><a href="#pricing">Precios</a></li>
+  </ul>
+  <button class="nav-btn" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Comprar</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="hero-body">
+    <div class="badge">
+      <div class="badge-pulse"></div>
+      Nuevo — MacBook Neo · Primavera 2025
+    </div>
+
+    <h1 class="hero-h1">
+      Más rápido.<br>
+      Más <em>delgado.</em><br>
+      Más Neo.
+    </h1>
+
+    <p class="hero-p">
+      Con el chip M4 Max de Apple, hasta 48&nbsp;GB de memoria unificada y pantalla Liquid Retina XDR. El portátil más potente que jamás hemos creado.
+    </p>
+
+    <div class="hero-btns">
+      <button class="btn-fill" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Comprar — Desde $1,999</button>
+      <button class="btn-line" onclick="document.getElementById('chip').scrollIntoView({behavior:'smooth'})">Descubrir →</button>
+    </div>
+  </div>
+
+  <!-- SVG MacBook -->
+  <div class="laptop-stage">
+    <svg viewBox="0 0 840 500" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g-lid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#262629"/>
+          <stop offset="100%" stop-color="#1a1a1d"/>
+        </linearGradient>
+        <linearGradient id="g-scr" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0b0b10"/>
+          <stop offset="100%" stop-color="#060609"/>
+        </linearGradient>
+        <radialGradient id="g-glow" cx="50%" cy="35%" r="50%">
+          <stop offset="0%" stop-color="#c9a96e" stop-opacity="0.20"/>
+          <stop offset="45%" stop-color="#4060c0" stop-opacity="0.06"/>
+          <stop offset="100%" stop-color="#c9a96e" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="g-base" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#252528"/>
+          <stop offset="100%" stop-color="#1c1c1f"/>
+        </linearGradient>
+        <linearGradient id="g-gline" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#c9a96e" stop-opacity="0"/>
+          <stop offset="35%" stop-color="#c9a96e" stop-opacity="0.55"/>
+          <stop offset="65%" stop-color="#c9a96e" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#c9a96e" stop-opacity="0"/>
+        </linearGradient>
+        <filter id="f-shadow">
+          <feDropShadow dx="0" dy="12" stdDeviation="22" flood-color="#000" flood-opacity="0.55"/>
+        </filter>
+      </defs>
+
+      <!-- shadow -->
+      <ellipse cx="420" cy="474" rx="300" ry="17" fill="#000" opacity="0.45"/>
+
+      <!-- Base body -->
+      <rect x="44" y="410" width="752" height="54" rx="5" fill="url(#g-base)"/>
+      <rect x="44" y="410" width="752" height="2" rx="1" fill="#363638"/>
+      <!-- Rubber feet -->
+      <rect x="92" y="458" width="76" height="5" rx="2.5" fill="#141416"/>
+      <rect x="672" y="458" width="76" height="5" rx="2.5" fill="#141416"/>
+      <!-- Trackpad -->
+      <rect x="306" y="428" width="228" height="24" rx="5" fill="#1e1e21"/>
+      <!-- Keyboard row hint -->
+      <rect x="74" y="417" width="692" height="7" rx="3" fill="rgba(255,255,255,0.012)"/>
+
+      <!-- Hinge -->
+      <rect x="44" y="404" width="752" height="9" rx="2" fill="#202023"/>
+      <rect x="44" y="404" width="752" height="1" fill="rgba(255,255,255,0.07)"/>
+
+      <!-- Lid -->
+      <g filter="url(#f-shadow)">
+        <rect x="62" y="26" width="716" height="382" rx="12" fill="url(#g-lid)"/>
+      </g>
+      <!-- Lid highlights -->
+      <rect x="62" y="26" width="716" height="2" rx="1" fill="rgba(255,255,255,0.13)"/>
+      <rect x="62" y="26" width="2" height="382" rx="1" fill="rgba(255,255,255,0.06)"/>
+      <rect x="776" y="26" width="2" height="382" rx="1" fill="rgba(255,255,255,0.03)"/>
+
+      <!-- Screen bg -->
+      <rect x="76" y="38" width="688" height="358" rx="8" fill="url(#g-scr)"/>
+      <!-- Screen glow/wallpaper -->
+      <rect x="76" y="38" width="688" height="358" rx="8" fill="url(#g-glow)"/>
+
+      <!-- Subtle grid motif on screen -->
+      <line x1="76" y1="170" x2="764" y2="170" stroke="rgba(201,169,110,0.035)" stroke-width="1"/>
+      <line x1="76" y1="270" x2="764" y2="270" stroke="rgba(201,169,110,0.035)" stroke-width="1"/>
+      <line x1="270" y1="38" x2="270" y2="396" stroke="rgba(201,169,110,0.035)" stroke-width="1"/>
+      <line x1="570" y1="38" x2="570" y2="396" stroke="rgba(201,169,110,0.035)" stroke-width="1"/>
+
+      <!-- Screen UI content -->
+      <text x="420" y="162" text-anchor="middle" font-family="'Playfair Display',Georgia,serif" font-size="33" fill="#e8e4de" font-weight="300" letter-spacing="-0.4">MacBook Neo</text>
+      <text x="420" y="188" text-anchor="middle" font-family="'Syne',sans-serif" font-size="8" fill="#c9a96e" letter-spacing="3.5" font-weight="300">CHIP M4 MAX  ·  16.2"  ·  LIQUID RETINA XDR</text>
+      <line x1="270" y1="200" x2="570" y2="200" stroke="url(#g-gline)" stroke-width="0.7"/>
+
+      <!-- Chip / ring motif -->
+      <circle cx="420" cy="285" r="55" fill="none" stroke="rgba(201,169,110,0.09)" stroke-width="1"/>
+      <circle cx="420" cy="285" r="38" fill="none" stroke="rgba(201,169,110,0.06)" stroke-width="0.6"/>
+      <circle cx="420" cy="285" r="21" fill="rgba(201,169,110,0.04)"/>
+      <line x1="365" y1="285" x2="475" y2="285" stroke="rgba(201,169,110,0.07)" stroke-width="0.6"/>
+      <line x1="420" y1="230" x2="420" y2="340" stroke="rgba(201,169,110,0.07)" stroke-width="0.6"/>
+      <circle cx="420" cy="285" r="2.8" fill="rgba(201,169,110,0.55)"/>
+
+      <!-- Notch -->
+      <rect x="375" y="38" width="90" height="19" rx="0 0 9 9" fill="url(#g-scr)"/>
+      <!-- Camera -->
+      <circle cx="420" cy="49" r="3.2" fill="#0c0c11"/>
+      <circle cx="420" cy="49" r="1.6" fill="#08080e"/>
+      <circle cx="421.4" cy="47.6" r="0.7" fill="rgba(255,255,255,0.14)"/>
+
+      <!-- MagSafe indicator -->
+      <circle cx="62" cy="218" r="2.8" fill="#c9a96e" opacity="0.45"/>
+
+      <!-- Ports right -->
+      <rect x="776" y="172" width="4" height="18" rx="2" fill="#2a2a2e"/>
+      <rect x="776" y="200" width="4" height="18" rx="2" fill="#2a2a2e"/>
+      <rect x="776" y="228" width="4" height="13" rx="2" fill="#2a2a2e"/>
+
+      <!-- Ports left -->
+      <rect x="60" y="200" width="4" height="18" rx="2" fill="#2a2a2e"/>
+      <rect x="60" y="228" width="4" height="13" rx="2" fill="#2a2a2e"/>
+    </svg>
+    <div class="laptop-glow"></div>
+  </div>
+
+  <!-- Ticker -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span class="tick"><strong>M4 Max</strong> <span class="sep">·</span></span>
+      <span class="tick">CPU 14 núcleos <span class="sep">·</span></span>
+      <span class="tick">GPU <strong>32 núcleos</strong> <span class="sep">·</span></span>
+      <span class="tick">Hasta <strong>48 GB</strong> RAM unificada <span class="sep">·</span></span>
+      <span class="tick">ProMotion <strong>120 Hz</strong> <span class="sep">·</span></span>
+      <span class="tick">Batería <strong>22 horas</strong> <span class="sep">·</span></span>
+      <span class="tick">Thunderbolt 5 <span class="sep">·</span></span>
+      <span class="tick">Wi-Fi 6E <span class="sep">·</span></span>
+      <span class="tick">Peso <strong>2.15 kg</strong> <span class="sep">·</span></span>
+      <span class="tick">Aluminio <strong>100%</strong> reciclado <span class="sep">·</span></span>
+      <!-- duplicate for loop -->
+      <span class="tick"><strong>M4 Max</strong> <span class="sep">·</span></span>
+      <span class="tick">CPU 14 núcleos <span class="sep">·</span></span>
+      <span class="tick">GPU <strong>32 núcleos</strong> <span class="sep">·</span></span>
+      <span class="tick">Hasta <strong>48 GB</strong> RAM unificada <span class="sep">·</span></span>
+      <span class="tick">ProMotion <strong>120 Hz</strong> <span class="sep">·</span></span>
+      <span class="tick">Batería <strong>22 horas</strong> <span class="sep">·</span></span>
+      <span class="tick">Thunderbolt 5 <span class="sep">·</span></span>
+      <span class="tick">Wi-Fi 6E <span class="sep">·</span></span>
+      <span class="tick">Peso <strong>2.15 kg</strong> <span class="sep">·</span></span>
+      <span class="tick">Aluminio <strong>100%</strong> reciclado <span class="sep">·</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- CHIP -->
+<section id="chip" class="section">
+  <div class="chip-wrap">
+    <div class="chip-desc rv">
+      <span class="tag">Chip Apple M4 Max</span>
+      <h2 class="h2">El chip más<br>poderoso<br><em>que existe.</em></h2>
+      <p>Fabricado con el proceso TSMC de 3nm de segunda generación. 92 mil millones de transistores en un diseño de arquitectura unificada que elimina la latencia entre CPU, GPU y Neural Engine.</p>
+      <p>Hasta 3× más rápido que el M1 Pro en tareas de CPU. Renderizado en GPU a la velocidad de las mejores tarjetas gráficas dedicadas del mercado.</p>
+    </div>
+    <div class="chip-panel rv d2">
+      <div class="chip-header">
+        <span>Chip</span>
+        <span>Apple M4 Max — 3nm</span>
+      </div>
+      <div class="chip-grid">
+        <div class="chip-cell"><span class="cv">14<span class="cu">×</span></span><span class="cl">Núcleos CPU</span></div>
+        <div class="chip-cell"><span class="cv">32<span class="cu">×</span></span><span class="cl">Núcleos GPU</span></div>
+        <div class="chip-cell"><span class="cv">16<span class="cu">×</span></span><span class="cl">Neural Engine</span></div>
+        <div class="chip-cell"><span class="cv">48<span class="cu">GB</span></span><span class="cl">Mem. Unificada</span></div>
+        <div class="chip-cell"><span class="cv">4<span class="cu">TB</span></span><span class="cl">SSD NVMe</span></div>
+        <div class="chip-cell"><span class="cv">92<span class="cu">B</span></span><span class="cl">Transistores</span></div>
+        <div class="chip-cell"><span class="cv">546<span class="cu">GB/s</span></span><span class="cl">Ancho banda</span></div>
+        <div class="chip-cell"><span class="cv">38<span class="cu">TOPS</span></span><span class="cl">Perf. IA</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="section">
+  <div class="wrap">
+    <div class="rv">
+      <span class="tag">Hardware y Diseño</span>
+      <h2 class="h2">Ingeniería <em>sin límites.</em></h2>
+    </div>
+    <div class="feat-grid">
+      <div class="fc rv d1">
+        <span class="fc-num">01</span>
+        <span class="fc-icon">✦</span>
+        <h3 class="fc-title">Aluminio <em>aeroespacial</em> reciclado</h3>
+        <p class="fc-p">Chasis mecanizado desde un bloque sólido de aluminio de aleación 6000, 100% reciclado. Solo 14.1 mm de grosor, 2.15 kg. No compromete durabilidad por elegancia.</p>
+      </div>
+      <div class="fc rv d2">
+        <span class="fc-num">02</span>
+        <span class="fc-icon">◈</span>
+        <h3 class="fc-title">Teclado Magic con <em>Touch ID</em></h3>
+        <p class="fc-p">Touch ID integrado en la tecla de encendido. Retroiluminación adaptativa que responde a la luz ambiental. Recorrido de tecla de 1 mm para una respuesta táctil precisa y silenciosa.</p>
+      </div>
+      <div class="fc rv d3">
+        <span class="fc-num">03</span>
+        <span class="fc-icon">◉</span>
+        <h3 class="fc-title">Cámara 12 MP con <em>Center Stage</em></h3>
+        <p class="fc-p">La primera MacBook con seguimiento automático de persona en videollamadas. Apertura f/1.9, soporte Continuity Camera para conectar iPhone como cámara externa.</p>
+      </div>
+      <div class="fc rv d1">
+        <span class="fc-num">04</span>
+        <span class="fc-icon">⟐</span>
+        <h3 class="fc-title">MagSafe 3 + <em>Thunderbolt 5</em></h3>
+        <p class="fc-p">Carga de 140W que lleva la batería al 50% en 30 minutos. Tres puertos Thunderbolt 5 con hasta 120 Gbps. Puerto HDMI 2.1 y lector SD de alta velocidad incluidos.</p>
+      </div>
+      <div class="fc rv d2">
+        <span class="fc-num">05</span>
+        <span class="fc-icon">⊛</span>
+        <h3 class="fc-title">Audio 6 altavoces con <em>Dolby Atmos</em></h3>
+        <p class="fc-p">Sistema de seis altavoces con woofers de bajo y tweeters de alta frecuencia. Soporte completo Dolby Atmos. Tres micrófonos con cancelación activa de ruido de estudio.</p>
+      </div>
+      <div class="fc rv d3">
+        <span class="fc-num">06</span>
+        <span class="fc-icon">◎</span>
+        <h3 class="fc-title">Wi-Fi 6E y <em>Bluetooth 5.3</em></h3>
+        <p class="fc-p">Velocidades Wi-Fi de hasta 3.6 Gbps en la banda de 6 GHz con menor latencia. Bluetooth 5.3 para accesorios de próxima generación como AirPods Pro y Apple Watch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISPLAY -->
+<section id="display" class="section">
+  <div class="wrap">
+    <div class="dscreen rv">
+      <div class="dnotch"></div>
+      <div class="dscreen-inner">
+        <p>Liquid Retina XDR — ProMotion</p>
+        <h3>3456 × 2234 px</h3>
+      </div>
+    </div>
+    <div class="dinfo rv d2">
+      <span class="tag">Pantalla</span>
+      <h2 class="h2">Liquid Retina<br><em>XDR.</em></h2>
+      <p>Millones de mini-LEDs crean zonas de retroiluminación local para negros perfectos y contraste de 1,000,000:1. Cubre el 100% del espacio de color P3 con precisión ΔE &lt; 1.</p>
+      <table class="spec-table">
+        <tr><td>Tamaño</td><td>16.2 pulgadas (diagonal)</td></tr>
+        <tr><td>Resolución</td><td>3456 × 2234 px · 254 ppp</td></tr>
+        <tr><td>Tecnología</td><td>Mini-LED · XDR · IPS</td></tr>
+        <tr><td>Brillo sostenido</td><td>1,000 nits (SDR)</td></tr>
+        <tr><td>Brillo pico HDR</td><td>1,600 nits</td></tr>
+        <tr><td>Contraste</td><td>1,000,000:1</td></tr>
+        <tr><td>Frecuencia</td><td>ProMotion 1–120 Hz adaptativo</td></tr>
+        <tr><td>Espacio de color</td><td>P3 · True Tone · DCI-P3</td></tr>
+        <tr><td>Recubrimiento</td><td>Vidrio nano-texturado antirreflejo</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- BATTERY -->
+<section id="battery" class="section rv" style="padding-top:5rem;padding-bottom:5rem;text-align:center;">
+  <span class="tag" style="display:block;text-align:center;">Autonomía</span>
+  <div class="bat-num">22<span class="bat-unit">h</span></div>
+  <p class="bat-sub">de reproducción de vídeo Apple TV</p>
+  <p class="bat-note">Hasta 15 horas navegando · Batería de 100 Wh · Carga MagSafe 140W incluida</p>
+</section>
+
+<!-- COLORS -->
+<section id="colors" class="section">
+  <div class="wrap">
+    <div class="text rv">
+      <span class="tag">Acabados</span>
+      <h2 class="h2">Cuatro<br><em>acabados.</em><br>Una sola alma.</h2>
+      <p>Anodizado directamente sobre el aluminio. No es pintura: es el material en su expresión más pura. Resistente a arañazos, huellas y al paso del tiempo.</p>
+    </div>
+    <div class="colors-grid rv d2">
+      <div class="color-card">
+        <div class="swatch" style="background:linear-gradient(145deg,#1c1c1f,#28282c);"></div>
+        <span class="color-name">Space Black</span>
+      </div>
+      <div class="color-card">
+        <div class="swatch" style="background:linear-gradient(145deg,#d8d2c8,#e6e0d6);"></div>
+        <span class="color-name">Starlight</span>
+      </div>
+      <div class="color-card">
+        <div class="swatch" style="background:linear-gradient(145deg,#a2aab4,#b8c0ca);"></div>
+        <span class="color-name">Silver</span>
+      </div>
+      <div class="color-card">
+        <div class="swatch" style="background:linear-gradient(145deg,#78604a,#966e52);"></div>
+        <span class="color-name">Desert Tan</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="section">
+  <div class="wrap">
+    <div class="rv">
+      <span class="tag">Configuraciones</span>
+      <h2 class="h2">Elige tu<br><em>MacBook Neo.</em></h2>
+    </div>
+    <div class="pricing-grid">
+      <div class="pc rv d1">
+        <p class="pc-name">MacBook Neo<br>14"</p>
+        <div class="pc-price"><span class="since">Desde</span><span class="amt">$1,999</span></div>
+        <div class="pc-div"></div>
+        <div class="pc-specs">
+          <div class="ps"><span>Chip</span><span>M4 Pro · 12 núcleos CPU</span></div>
+          <div class="ps"><span>Memoria</span><span>24 GB Unificada</span></div>
+          <div class="ps"><span>Almacenamiento</span><span>512 GB SSD</span></div>
+          <div class="ps"><span>Pantalla</span><span>14.2" Retina XDR · 120 Hz</span></div>
+          <div class="ps"><span>Batería</span><span>Hasta 17 horas</span></div>
+          <div class="ps"><span>Puertos</span><span>3× Thunderbolt 4</span></div>
+        </div>
+        <button class="pc-btn">Configurar y comprar</button>
+      </div>
+
+      <div class="pc hot rv d2">
+        <p class="pc-name">MacBook Neo<br>16" Pro</p>
+        <div class="pc-price"><span class="since">Desde</span><span class="amt">$2,499</span></div>
+        <div class="pc-div"></div>
+        <div class="pc-specs">
+          <div class="ps"><span>Chip</span><span>M4 Max · 14 núcleos CPU</span></div>
+          <div class="ps"><span>Memoria</span><span>36 GB Unificada</span></div>
+          <div class="ps"><span>Almacenamiento</span><span>1 TB SSD</span></div>
+          <div class="ps"><span>Pantalla</span><span>16.2" Liquid Retina XDR</span></div>
+          <div class="ps"><span>Batería</span><span>Hasta 22 horas</span></div>
+          <div class="ps"><span>Puertos</span><span>3× Thunderbolt 5 · HDMI</span></div>
+        </div>
+        <button class="pc-btn">Configurar y comprar</button>
+      </div>
+
+      <div class="pc rv d3">
+        <p class="pc-name">MacBook Neo<br>16" Ultimate</p>
+        <div class="pc-price"><span class="since">Desde</span><span class="amt">$3,499</span></div>
+        <div class="pc-div"></div>
+        <div class="pc-specs">
+          <div class="ps"><span>Chip</span><span>M4 Max · 16 núcleos CPU</span></div>
+          <div class="ps"><span>Memoria</span><span>48 GB Unificada</span></div>
+          <div class="ps"><span>Almacenamiento</span><span>2 TB SSD</span></div>
+          <div class="ps"><span>Pantalla</span><span>16.2" Liquid Retina XDR</span></div>
+          <div class="ps"><span>Batería</span><span>Hasta 22 horas</span></div>
+          <div class="ps"><span>Puertos</span><span>3× TB5 · HDMI · SD</span></div>
+        </div>
+        <button class="pc-btn">Configurar y comprar</button>
+      </div>
+    </div>
+    <p class="pricing-note">Todos los modelos incluyen MagSafe 3 · Magic Keyboard con Touch ID · macOS Sequoia · 1 año de garantía</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Apple Inc. Todos los derechos reservados.</p>
+  <div class="flinks">
+    <a href="#">Privacidad</a>
+    <a href="#">Condiciones</a>
+    <a href="#">Soporte</a>
+    <a href="#">Tienda</a>
+  </div>
+  <p>Concepto de diseño — MacBook Neo</p>
+</footer>
+
+<script>
+  // Cursor — simple, no RAF loop
+  const cur = document.getElementById('cur');
+  document.addEventListener('mousemove', e => {
+    cur.style.left = (e.clientX - 8) + 'px';
+    cur.style.top  = (e.clientY - 8) + 'px';
+  });
+
+  // Scroll reveal — lightweight IntersectionObserver
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
